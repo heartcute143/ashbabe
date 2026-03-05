@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, white,grey,black);
+      font-family: Arial, sans-serif;
+    }
+        @media(min-width:319px) and (max-width:480px){
+            .mobile{
+               
+               color:white;
+            }
+            body{
+                background-color: lightsalmon;
+            }
+          }
+    .calculator {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px
+      rgba(0,0,0,0.3);
+      width: 300px;    
+    }
+       @media(min-width:319px) and (max-width:480px){
+            .calculator{
+               
+               color:white;
+            }
+            body{
+                background-color: lightsalmon;
+            }
+          
+    }
+    .display {
+      width: 100%;
+      height: 60px;
+      font-size: 24px;
+      text-align: right;
+      padding: 10;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 50px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f0f0f0;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #dcdcdc;
+    }
+    .operator {
+    background: #4CAF50;
+    color: white;
+    }
+    .equal {
+      background: #2196F3;
+      color: white;
+      grid-column: span 2;
+    }
+    .clear {
+      background: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" 
+     class="display" readonly>
+
+     <div class="buttons">
+      <button
+      onclick="clearDisplay()"
+      class="clear" style="grid-column: span 2;">C</button>
+     
+       <button onclick="append('0')"
+      style="grid-column: span 1;">0
+      </button>
+  
+      <button
+      onclick="setOperator('/')"
+      class="operator">%</button>
+     
+
+      <button
+      onclick="append('7')">7</button>
+      <button
+      onclick="append('8')">8</button>
+      <button
+      onclick="append('9')">9</button>
+       <button
+      onclick="setOperator('*')"
+      class="operator">x</button>
+    
+      
+
+      <button
+      onclick="append('4')">4</button>
+      <button
+      onclick="append('5')">5</button>
+      <button
+      onclick="append('6')">6</button>
+       <button
+      onclick="setOperator('-')"
+      class="operator">-</button>
+
+
+      <button
+      onclick="append('1')">1</button>
+      <button
+      onclick="append('2')">2</button>
+      <button
+      onclick="append('3')">3</button>  
+<button
+      onclick="setOperator('+')"
+      class="operator">+</button>
+
+
+      <button onclick="calculate()"
+      class="equal" style="grid-column: span 3;">=</button>
+      
+      <button
+      onclick="append('.')">.</button>
+  
+      
+   
+      </button>
+    </div>
+  </div>
+  <script>
+    let firstNumber = "";
+    let secondNumber = "";
+    let thirdNumber = "";
+    let isSecondNumber = false;
+
+    const display =
+    document.getElementById("display");
+
+    function append(number) {
+      if (!isSecondNumber) {
+          firstNumber += number;
+          display.value =
+        firstNumber;
+      }else{
+          secondNumber += number;
+          display.value =
+        secondNumber;
+      } 
+    }
+    function setOperator(operator) {
+      if (firstNumber === "")
+      return;
+      currentOpeartor = operator;
+      isSecondNumber = true;
+    }
+    function calculate() {
+      if (firstNumber === "" ||
+      secondNumber === "") return;
+
+      let num1 =
+      parseFloat(firstNumber);
+      let num2 = 
+      parseFloat(secondNumber);
+      let result;
+
+      if (currentOpeartor === "+")
+      result = num1 + num2;
+      if (currentOpeartor === "-")
+      result = num1 - num2;
+      if (currentOpeartor === "*")
+      result = num1 * num2;
+      if (currentOpeartor === "/") {
+        if (num2 === 0) {
+          display.value =
+          "Error";
+              reset();
+              return;
+        }
+        result = num1 / num2;
+      }
+      display.value = result;
+      firstNumber =
+      result.toString();
+      secondNumber = "";
+      isSecondNumber = false;
+    }
+      function clearDisplay() {
+        display.value = "";
+        reset();
+      }
+      function reset() {
+        firstNumber = "";
+        secondNumber = "";
+        currentOpeartor = "";
+        isSecondNumber = false;
+      }
+  </script>
+   
+</body>
+</html>
